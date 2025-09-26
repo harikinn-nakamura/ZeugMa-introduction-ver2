@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HARITA DX戦略: ZeugMa導入による費用対効果分析（最終版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F3F6F9;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .kpi-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #4F46E5; /* Indigo color for emphasis */
+        }
+        .kpi-label {
+            font-size: 1.125rem;
+            color: #4A5568;
+            margin-top: 0.5rem;
+        }
+        .section-card {
+             background-color: white;
+             border-radius: 0.75rem;
+             padding: 1.5rem;
+             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12 py-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">HARITAの未来を拓くDX戦略</h1>
+            <p class="text-xl md:text-2xl text-indigo-600 mt-4 font-semibold">デジタルツインプラットフォーム「ZeugMa」導入による価値創出</p>
+        </header>
+
+        <section id="kpi-summary" class="mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="kpi-card">
+                    <div class="kpi-value">630～910<span class="text-2xl">万円/年</span></div>
+                    <div class="kpi-label">業務効率化による創出価値</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">最短 0.7<span class="text-2xl">年</span></div>
+                    <div class="kpi-label">投資回収期間 (58.4h削減時)</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-value">58～607<span class="text-2xl">%</span></div>
+                    <div class="kpi-label">5年間の投資収益率(ROI)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Overview Section Updated -->
+        <section id="solution-overview" class="mb-16 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8">ZeugMaとは？現実とデジタルを繋ぐ架け橋</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+                <div class="w-full h-full rounded-lg shadow-lg overflow-hidden">
+                    
+                </div>
+                <div>
+                    <p class="text-lg text-gray-700 mb-6">ZeugMaは、現実世界の工場や設備を、そっくりそのままデジタルの仮想空間に再現する「デジタルツイン」技術です。センサーやカメラから送られてくるリアルタイムの情報を仮想空間に統合し、工場の"今"をどこからでも正確に把握できます。</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <h3 class="font-bold text-xl text-gray-800">遠隔でのリアルタイム監視</h3>
+                                <p class="text-gray-600">現場に行く必要なく、設備の稼働状況や異常の兆候を即座に検知します。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                             <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <h3 class="font-bold text-xl text-gray-800">データに基づく未来予測</h3>
+                                <p class="text-gray-600">蓄積されたデータをAIが分析し、トラブルの発生時期や最適なメンテナンスのタイミングを予測します。</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start">
+                            <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <div>
+                                <h3 class="font-bold text-xl text-gray-800">仮想空間でのシミュレーション</h3>
+                                <p class="text-gray-600">生産ラインの変更や新しい運用方法を、実際に設備を止めることなく試行できます。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+             <p class="mt-8 text-center text-lg max-w-4xl mx-auto bg-indigo-50 p-4 rounded-lg text-indigo-800">これにより、現場確認業務の削減、ダウンタイムの最小化、そしてデータに基づいた迅速かつ最適な意思決定が可能になります。</p>
+        </section>
+
+
+        <section id="roi-analysis" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">投資対効果の定量分析（KE400 & KE600 対象）</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="section-card">
+                    <h3 class="text-2xl font-bold text-center mb-4">初期投資の内訳</h3>
+                    <div class="chart-container h-64 md:h-80"><canvas id="initialCostChart"></canvas></div>
+                    <p class="text-center mt-4 text-gray-700">総額766万円の初期投資は、補助金活用により実質負担を<span class="font-bold text-xl text-red-600">約255万円</span>に圧縮可能です。</p>
+                </div>
+                <div class="section-card">
+                    <h3 class="text-2xl font-bold text-center mb-4">年間コストと創出価値</h3>
+                     <div class="chart-container h-64 md:h-80"><canvas id="annualBenefitChart"></canvas></div>
+                    <p class="text-center mt-4 text-gray-700">年間<span class="font-bold">約549万円</span>の運用コストに対し、年間<span class="font-bold">630万円</span>(35.0h削減)～<span class="font-bold">910万円</span>(58.4h削減)の価値創出を見込みます。58.4hの削減達成時には<span class="font-bold text-xl text-green-600">約361万円</span>の純利益となります。</p>
+                </div>
+                <div class="section-card md:col-span-2">
+                    <h3 class="text-2xl font-bold text-center mb-4">創出価値の内訳と算出根拠</h3>
+                    <div class="chart-container h-64 md:h-72"><canvas id="valueBreakdownChart"></canvas></div>
+                    <div class="mt-6 space-y-4 text-left max-w-3xl mx-auto">
+                        <div>
+                            <p class="font-bold text-gray-800">1. 設備トラブル機会損失の削減: <span class="text-indigo-600 font-semibold">420万円～700万円</span></p>
+                            <p class="text-sm text-gray-600 pl-4">設備トラブルの多くが「詰り」に起因します。センサーや映像データで詰りの発生メカニズムを分析・対策することで、年間35.0時間～58.4時間のダウンタイム削減を想定します。</p>
+                            <p class="text-sm text-gray-500 bg-gray-100 p-2 rounded-md mt-1 ml-4">[算出式] 機会損失額 120,000円/h × トラブル削減時間 (35.0h～58.4h)<br>
+                            <span class="text-xs">※トラブル削減時間は、KE400(年間停止14.3h)とKE600(同102.4h)の合計年間ダウンタイム116.7hの30%～50%に相当します。</span></p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800">2. 省人化による人件費削減: <span class="text-indigo-600 font-semibold">210万円</span></p>
+                            <p class="text-sm text-gray-600 pl-4">遠隔監視による現場確認作業の省人化効果です。</p>
+                            <p class="text-sm text-gray-500 bg-gray-100 p-2 rounded-md mt-1 ml-4">[算出式] 人件費 2,500円/h × 削減時間 3.5h/日 × 20日/月 × 12ヶ月</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-card md:col-span-2">
+                    <h3 class="text-2xl font-bold text-center mb-4">5年間のキャッシュフロー予測</h3>
+                    <div class="chart-container h-72 md:h-96"><canvas id="roiChart"></canvas></div>
+                    <p class="text-center mt-4 text-gray-700">年間58.4時間のトラブルを削減できた場合、導入後<span class="font-bold">約0.7年</span>で初期投資を回収し、5年間で累積<span class="font-bold text-xl text-indigo-600">約1,550万円</span>の純利益を見込みます。35.0時間の削減でも約3.2年で投資回収が可能です。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="future-potential" class="mb-16 section-card">
+            <h2 class="text-3xl font-bold text-center mb-8">全社展開による更なる価値創出</h2>
+            <div class="space-y-8 max-w-4xl mx-auto">
+                <div class="p-6 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold mb-3">📈 ROIの飛躍的向上（全6設備への展開）</h3>
+                    <p class="text-gray-700">今回の費用対効果分析は、対象6設備のうち<strong class="font-semibold text-blue-800">わずか2設備(KE400, KE600)を対象とした保守的な試算</strong>です。今後、ZeugMaの適用範囲を計画通り全設備に拡大することで、データ活用の相乗効果が生まれ、投資収益率はさらに飛躍的に向上するポテンシャルを秘めています。</p>
+                </div>
+                <div class="p-6 bg-green-50 rounded-lg border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold mb-3">🌿 環境貢献とコスト削減（電力の最適化）</h3>
+                    <p class="text-gray-700">定量効果には含んでいませんが、ZeugMaは各設備の消費電力をリアルタイムで可視化します。これにより、エネルギー使用の無駄を特定し、<strong class="font-semibold text-green-800">最適な電力運用を実現</strong>できます。これは、電力コストという直接的な費用削減だけでなく、<strong class="font-semibold text-green-800">CO2排出量削減</strong>という社会的な価値創出にも繋がります。</p>
+                </div>
+                <div class="p-6 bg-pink-50 rounded-lg border-l-4 border-pink-500">
+                    <h3 class="text-2xl font-bold mb-3">🚀 未来の工場へ（フルオートメーション化構想）</h3>
+                    <p class="text-gray-700">ZeugMaで収集・蓄積されたデータを活用して最適な設備の運用方法を見つけ出し、その知見を基に将来的には<strong class="font-semibold text-pink-800">完全自動化（フルオートメーション）</strong>を目指します。完全自動化の実現後も、ZeugMaによる遠隔監視によって工場のリアルタイムな稼働状況を常に把握し、安定運用を支えます。この構想が実現すれば、例えばKE400の稼働率を現状の約40%から80%へと倍増させることも可能となり、生産性を劇的に向上させることができます。</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 py-8 border-t">
+            <h2 class="text-3xl font-bold">未来への投資決断</h2>
+            <p class="text-lg text-gray-600 mt-4 max-w-4xl mx-auto">ZeugMa導入は、短期的なコスト削減に留まらず、持続的な成長と新たな事業機会を創出する戦略的基盤への投資です。そのメリットは、投資額を大幅に上回るものと確信しています。</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Chart.js Configuration ---
+        const FONT_COLOR = '#374151';
+        const GRID_COLOR = '#E5E7EB';
+        const PRIMARY_COLOR = '#4F46E5'; // Indigo
+        const SECONDARY_COLOR = '#818CF8'; // Lighter Indigo
+        const ACCENT_COLOR = '#F43F5E'; // Rose
+        
+        Chart.defaults.font.family = "'Noto Sans JP', sans-serif";
+        Chart.defaults.color = FONT_COLOR;
+
+        // Function to wrap long labels in charts
+        function processLabels(labels) {
+            const maxLen = 16;
+            return labels.map(label => {
+                if (label.length <= maxLen) return label;
+                const words = label.split(' ');
+                let newLabels = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxLen) {
+                        newLabels.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) newLabels.push(currentLine.trim());
+                return newLabels;
+            });
+        }
+        
+        // Tooltip title callback to handle wrapped labels
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+
+        // Tooltip label callback for currency formatting
+        const currencyTooltipCallback = (context) => {
+            let label = context.dataset.label || '';
+            if (label) label += ': ';
+            let value = context.parsed.x !== null ? context.parsed.x : context.parsed.y;
+            label += new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(value);
+            return label;
+        }
+
+        // --- Chart 1: Initial Cost Doughnut Chart ---
+        const initialCostCtx = document.getElementById('initialCostChart').getContext('2d');
+        new Chart(initialCostCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['補助金活用額', '企業実質負担額'],
+                datasets: [{
+                    data: [5103333, 2551667],
+                    backgroundColor: [SECONDARY_COLOR, ACCENT_COLOR],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback,
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) label += ': ';
+                                if (context.parsed !== null) {
+                                    label += new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(context.parsed);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- Chart 2: Annual Benefit Bar Chart ---
+        const annualBenefitCtx = document.getElementById('annualBenefitChart').getContext('2d');
+        new Chart(annualBenefitCtx, {
+            type: 'bar',
+            data: {
+                labels: ['年間運用コスト', '創出価値(35.0h削減)', '創出価値(58.4h削減)'],
+                datasets: [{
+                    label: '金額',
+                    data: [5492520, 6301200, 9102000],
+                    backgroundColor: [ACCENT_COLOR, SECONDARY_COLOR, PRIMARY_COLOR],
+                    borderRadius: 6,
+                    barPercentage: 0.6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: GRID_COLOR },
+                        ticks: { callback: value => (value / 1000000) + 'M' }
+                    },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback,
+                            label: context => new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(context.parsed.y)
+                        }
+                    }
+                }
+            }
+        });
+        
+        // --- Chart 3: Value Breakdown Bar Chart ---
+        const valueBreakdownCtx = document.getElementById('valueBreakdownChart').getContext('2d');
+        new Chart(valueBreakdownCtx, {
+            type: 'bar',
+            data: {
+                labels: processLabels(['設備トラブル機会損失の削減(58.4h削減)', '省人化による人件費削減']),
+                datasets: [{
+                    label: '創出価値',
+                    data: [7002000, 2100000],
+                    backgroundColor: [PRIMARY_COLOR, SECONDARY_COLOR],
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                         grid: { color: GRID_COLOR },
+                        ticks: {
+                             callback: value => new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY', notation: 'compact' }).format(value)
+                        }
+                    },
+                    y: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback,
+                            label: currencyTooltipCallback
+                        }
+                    }
+                }
+            }
+        });
+        
+        // --- Chart 4: 5-Year ROI Line Chart ---
+        const roiCtx = document.getElementById('roiChart').getContext('2d');
+        const years = ['初年度', '2年目', '3年目', '4年目', '5年目'];
+        const initialInvestment = 2551667;
+        
+        const annualNetBenefit_30 = 808680; 
+        const annualNetBenefit_50 = 3609480; 
+
+        const cumulativeNetBenefit_30 = years.map((_, i) => annualNetBenefit_30 * (i + 1) - initialInvestment);
+        const cumulativeNetBenefit_50 = years.map((_, i) => annualNetBenefit_50 * (i + 1) - initialInvestment);
+        
+        new Chart(roiCtx, {
+            type: 'line',
+            data: {
+                labels: ['導入時', ...years],
+                datasets: [
+                {
+                    label: '累積純利益 (35.0h削減)',
+                    data: [-initialInvestment, ...cumulativeNetBenefit_30],
+                    borderColor: SECONDARY_COLOR,
+                    backgroundColor: 'rgba(129, 140, 248, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: SECONDARY_COLOR,
+                    pointRadius: 5,
+                },
+                {
+                    label: '累積純利益 (58.4h削減)',
+                    data: [-initialInvestment, ...cumulativeNetBenefit_50],
+                    borderColor: PRIMARY_COLOR,
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: PRIMARY_COLOR,
+                    pointRadius: 5,
+                }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                     y: {
+                        grid: { color: GRID_COLOR },
+                        ticks: {
+                            callback: value => new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY', notation: 'compact' }).format(value)
+                        }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                },
+                 plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                         callbacks: {
+                            title: tooltipTitleCallback,
+                            label: context => ' ' + new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY' }).format(context.parsed.y)
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
